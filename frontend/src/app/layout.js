@@ -1,19 +1,20 @@
-import { Syne, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import './globals.css';
 
-const syne = Syne({
-  subsets: ['latin'],
+// Self-hosted (Latin subset, variable weight) so builds don't depend on Google Fonts.
+const syne = localFont({
+  src: './fonts/Syne-Variable-latin.woff2',
   variable: '--font-syne',
-  weight: ['400', '500', '600', '700', '800'],
+  weight: '400 800',
   display: 'swap',
 });
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './fonts/Inter-Variable-latin.woff2',
   variable: '--font-inter',
-  weight: ['300', '400', '500', '600'],
+  weight: '300 600',
   display: 'swap',
 });
 
