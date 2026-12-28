@@ -19,10 +19,10 @@ const inter = localFont({
 });
 
 export const metadata = {
-  title: 'Ethan Bwibo | Software Developer & Data Analyst',
+  title: 'Ethan Bwibo | Software Engineer',
   description:
-    'Personal portfolio of Ethan Bwibo - Software Developer, Data Analyst, and Strathmore Tennis Captain. final year ICS student at Strathmore University, Nairobi.',
-  keywords: ['Ethan Bwibo','Software Developer', 'Data Analyst', 'Nairobi', 'Strathmore University'],
+    'Personal portfolio of Ethan Bwibo - Software Engineer and Strathmore Tennis Captain. Informatics & Computer Science student at Strathmore University, Nairobi, graduating July 2027.',
+  keywords: ['Ethan Bwibo','Software Engineer', 'Nairobi', 'Strathmore University'],
   images: ['/media/favicon-32x32.png'],
   icons: {
     icon: [

@@ -18,7 +18,7 @@ function buildHtml({ heading, body, subtext }) {
       <div style="${styles.card}">
         <div style="${styles.header}">
           <h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.5px;">Ethan Bwibo</h1>
-          <p style="margin:4px 0 0;font-size:13px;opacity:0.75;">Software Developer &amp; Data Analyst</p>
+          <p style="margin:4px 0 0;font-size:13px;opacity:0.75;">Software Engineer</p>
         </div>
         <div style="${styles.body}">
           <h2 style="color:#B8860B;margin-top:0;font-size:18px;">${heading}</h2>

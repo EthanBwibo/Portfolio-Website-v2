@@ -147,7 +147,7 @@ export default function DataViz() {
                 {[
                   { value: '5+', label: 'Dashboards' },
                   { value: '3', label: 'Datasets' },
-                  { value: '2024', label: 'Certified' },
+                  { value: '2025', label: 'Certified' },
                 ].map(({ value, label }) => (
                   <div key={label} className="glass gold-border rounded-xl p-3 text-center">
                     <p className="font-syne font-bold text-gold text-xl">{value}</p>
