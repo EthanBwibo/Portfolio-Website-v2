@@ -3,10 +3,10 @@
 import { motion } from 'framer-motion';
 
 const SKILLS_VIZ = [
-  { label: 'Python', level: 92, desc: 'Data analysis, automation, backend' },
+  { label: 'React / Next.js', level: 92, desc: 'Full-stack web development' },
+  { label: 'Android / Kotlin', level: 90, desc: 'Native mobile applications' },
+  { label: 'Python', level: 90, desc: 'Data analysis, automation, backend' },
   { label: 'Data Visualization', level: 88, desc: 'Plotly, Matplotlib, Seaborn' },
-  { label: 'React / Next.js', level: 82, desc: 'Full-stack web development' },
-  { label: 'Android / Kotlin', level: 75, desc: 'Native mobile applications' },
   { label: 'SQL & Databases', level: 80, desc: 'MySQL, MongoDB, Firebase' },
   { label: 'UX / UI Design', level: 74, desc: 'Figma, user-centered design' },
 ];

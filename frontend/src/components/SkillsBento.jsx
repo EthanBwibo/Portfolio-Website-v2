@@ -14,7 +14,7 @@ const EDUCATION = [
   {
     degree: 'BSc Informatics & Computer Science',
     school: 'Strathmore University',
-    period: '2023 – Present',
+    period: '2023 – 2026 · Expected graduation July 2027',
     detail: 'Nairobi, Kenya',
   },
   {
@@ -26,8 +26,8 @@ const EDUCATION = [
   {
     degree: 'Certificate in Data Analytics & Visualization',
     school: 'iLab Africa',
-    period: '2024',
-    detail: 'Strathmore University',
+    period: '2025',
+    detail: 'Nairobi, Kenya',
   },
   {
     degree: 'High School Diploma',
@@ -51,12 +51,12 @@ const LEADERSHIP = [
   {
     role: 'Tech Volunteer',
     org: 'Kilimani Primary School',
-    period: '2023',
+    period: '2024',
   },
   {
     role: 'Library Secretary',
     org: 'Nova Pioneer Tatu Boys',
-    period: '2021',
+    period: '2021-2022',
   },
 ];
 

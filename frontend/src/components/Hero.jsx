@@ -107,7 +107,7 @@ export default function Hero() {
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass gold-border text-xs text-gray-300 mb-10 font-inter"
         >
           <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          Available for Work, Internships and Projects
+          Open to full-time roles, graduate programmes and projects
         </motion.div>
 
         {/* Name */}
@@ -138,9 +138,8 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.65 }}
           className="text-gray-400 text-base sm:text-lg max-w-xl mx-auto mb-12 leading-relaxed font-inter"
         >
-          Building impactful tech solutions through code, design, and data.
-          Final year ICS student at Strathmore University, Nairobi.
-          Full-Stack, AI Systems & Data Analytics.
+          I build AI-powered, full-stack and mobile software that solves real problems. 
+          BSc Informatics & Computer Science, Strathmore University, awaiting graduation.
         </motion.p>
 
         {/* CTA Buttons */}

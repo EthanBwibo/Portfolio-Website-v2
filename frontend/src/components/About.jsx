@@ -6,7 +6,7 @@ import { MapPin, BookOpen, Calendar, Mail, Phone, Construction } from 'lucide-re
 const STATS = [
   { value: '12+', label: 'Projects Built' },
   { value: '6+', label: 'Languages' },
-  { value: '4th', label: 'Year ICS' },
+  { value: '2027', label: 'Expected Graduation' },
   { value: '2024', label: 'Data Analytics Cert' },
 ];
 
@@ -73,7 +73,7 @@ export default function About() {
               transition={{ delay: 0.4 }}
               className="absolute -bottom-6 -right-4 glass gold-border rounded-xl p-4 text-center"
             >
-              <p className="font-syne font-bold text-gold text-2xl">4+</p>
+              <p className="font-syne font-bold text-gold text-2xl">5+</p>
               <p className="text-gray-400 text-xs mt-0.5">Years Coding</p>
             </motion.div>
           </motion.div>
@@ -95,12 +95,12 @@ export default function About() {
               </p>
               <p>
                 Recently completed a Certificate in Data Analytics & Visualization from{' '}
-                <span className="text-white font-medium">iLab Africa</span>. I've built 12+ projects
-                ranging from Android apps to Python dashboards, always focusing on real-world impact.
+                <span className="text-white font-medium">iLab Africa</span>. I've built <span className="text-gold font-medium">12+ projects </span>
+                ranging from Android apps to Python dashboards, always focusing on real-world impact and enjoying what I do.
               </p>
               <p>
                 Beyond tech, I serve as <span className="text-gold font-medium">Treasurer</span>{' '}
-                for the All Saints Volunteers for All Saints Cathedral Nairobi,
+                for the All Saints Volunteers for <span className="text-white font-medium">All Saints Cathedral Nairobi,</span>
                  and actively participate in praise & worship, tennis and cycling. 
                  I thrive on challenges, continuous learning, and contributing to meaningful projects.
               </p>

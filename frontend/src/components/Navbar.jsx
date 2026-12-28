@@ -56,13 +56,13 @@ export default function Navbar() {
 
           <div className="hidden md:block">
             <a
-              href="/media/Ethan_Bwibo_Resume_2026.pdf"
+              href="/media/Ethan_Bwibo_CV_Master.pdf"
               target="_blank"
               rel="noopener noreferrer"
               data-testid="resume-btn"
               className="px-4 py-2 text-xs font-syne font-bold gold-gradient text-black rounded-lg hover:opacity-90 transition-opacity tracking-wide uppercase"
             >
-              Résumé
+              curriculum vitae
             </a>
           </div>
 

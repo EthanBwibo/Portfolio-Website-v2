@@ -219,7 +219,7 @@ export default function Experience() {
           viewport={{ once: true }}
           className="text-gray-400 mb-12 max-w-xl"
         >
-          Click any role for a detailed view — responsibilities, skills, and more.
+          Click any role for a detailed view: responsibilities, skills, and more.
         </motion.p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
