@@ -32,14 +32,14 @@ export const PROJECTS = [
       title: 'BOMBANDS',
       year: '2026',
       category: 'Web / Games',
-      short: 'A word-and-logic games platform with six playable games.',
+      short: 'Six word and number puzzles in one place, with a new daily puzzle every midnight.',
       description:
-        'A NYT Games-style platform featuring Wordle, Scrabble, Crossword, Word Search, Sudoku and Hangman, with authentication and a custom home page. Built through a team Git-workflow project and extended into a full individual build, with daily and practice modes, animations, dark and light themes, and algorithmic puzzle generation for Crossword and Sudoku. Scrabble validates the main word and every crossing word, with bonus squares and rack shuffling.',
-      tags: ['JavaScript', 'Git', 'GitHub Pages'],
+        'A puzzle site with six games: Crossword, Word Search, Sudoku, Wordle, Scrabble and Hangman. It started as a team GitHub Workflow mini-project and grew into a full individual build. Daily puzzles are generated from a seeded random number generator, so every player gets the same puzzle without a server, alongside endless practice modes. Stats and streaks are kept locally first and sync across devices through optional Supabase accounts protected by row-level security. Accessible to WCAG 2.1 AA, with dark mode, a Kenya word pack and installable PWA support.',
+      tags: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS', 'Supabase', 'Vercel'],
       image: '/media/BOMBANDS.png',
       gradient: 'from-amber-900/40 to-orange-900/30',
       github: 'https://github.com/EthanBwibo/BOMBANDS',
-      website: 'https://is-project-2026.github.io/bombands-166488/',
+      website: 'https://bombands.vercel.app',
     },
     {
     id: 'rafiki-chatbot',
