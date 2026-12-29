@@ -6,8 +6,8 @@ import { MapPin, BookOpen, Calendar, Mail, Phone, Construction } from 'lucide-re
 const STATS = [
   { value: '12+', label: 'Projects Built' },
   { value: '6+', label: 'Languages' },
-  { value: '2027', label: 'Expected Graduation' },
-  { value: '2024', label: 'Data Analytics Cert' },
+  { value: 'July 2027', label: 'Expected Graduation' },
+  { value: '2025', label: 'Data Analytics Cert' },
 ];
 
 const INFO = [
@@ -89,8 +89,8 @@ export default function About() {
               className="space-y-4 text-gray-300 leading-relaxed"
             >
               <p className="text-lg">
-                I'm a passionate final year Informatics & Computer Science student at{' '}
-                <span className="text-gold font-medium">Strathmore University</span>, Nairobi.
+                I'm a passionate Informatics & Computer Science student at{' '}
+                <span className="text-gold font-medium">Strathmore University</span>, Nairobi, with graduation expected in July 2027.
                 My work spans software development, AI systems, data analytics, and user-centered design.
               </p>
               <p>

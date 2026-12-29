@@ -20,7 +20,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <p className="font-syne font-extrabold text-2xl text-gold-gradient mb-2">Ethan Bwibo</p>
-            <p className="text-gray-500 text-sm">Software Developer · Data Analyst</p>
+            <p className="text-gray-500 text-sm">Software Engineer</p>
             <p className="text-gray-600 text-xs mt-1">Nairobi, Kenya</p>
           </div>
 
