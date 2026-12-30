@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import Image from 'next/image';
 import { MapPin, BookOpen, Calendar, Mail, Phone, Construction } from 'lucide-react';
 

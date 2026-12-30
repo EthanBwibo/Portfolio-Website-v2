@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { Send, Mail, Phone, MapPin, Linkedin, Github, CheckCircle } from 'lucide-react';
 
 const FIELDS = [

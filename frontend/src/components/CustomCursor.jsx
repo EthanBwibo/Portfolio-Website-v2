@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { m as motion, useMotionValue, useSpring } from 'framer-motion';
 
 export default function CustomCursor() {
   // Only mouse users get the custom cursor (globals.css hides the native one under the same query).

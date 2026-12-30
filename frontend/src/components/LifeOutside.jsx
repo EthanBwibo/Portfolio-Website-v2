@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Music2, Music, MapPin, Heart, Activity, ArrowUpRight, Disc } from 'lucide-react';
 
 /* ──────────────────────────────
@@ -10,10 +10,8 @@ import { Music2, Music, MapPin, Heart, Activity, ArrowUpRight, Disc } from 'luci
 function TennisBall() {
   return (
     <div className="flex flex-col items-center gap-3">
-      <motion.div
-        animate={{ y: [-30, 40, -30] }}
-        transition={{ duration: 1.1, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }}
-        className="relative w-20 h-20 rounded-full overflow-hidden"
+      <div
+        className="ball-bounce relative w-20 h-20 rounded-full overflow-hidden"
         style={{
           background: 'radial-gradient(circle at 35% 32%, #d4eb3b, #8ab800)',
           boxShadow: '0 0 30px rgba(196,224,59,0.25), inset 0 -4px 10px rgba(0,0,0,0.3)',
@@ -24,8 +22,8 @@ function TennisBall() {
           <path d="M 10,100 C 20,60 80,60 80,100" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" transform="rotate(-45 50 50)" />
         </svg>
         <div className="absolute inset-0 opacity-25 pointer-events-none" style={{ backgroundImage: `url('/media/felt.png')`, backgroundSize: '150px' }} />
-      </motion.div>
-      <motion.div animate={{ scaleX: [0.5, 1, 0.5], opacity: [0.2, 0.4, 0.2] }} transition={{ duration: 1.1, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }} className="w-14 h-2 bg-black/60 rounded-full blur-md" />
+      </div>
+      <div className="ball-shadow w-14 h-2 bg-black/60 rounded-full blur-md" />
     </div>
   );
 }

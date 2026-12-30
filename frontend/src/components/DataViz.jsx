@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 
 const SKILLS_VIZ = [
   { label: 'React / Next.js', level: 92, desc: 'Full-stack web development' },
