@@ -2,7 +2,7 @@
 
 import { m as motion } from 'framer-motion';
 import Image from 'next/image';
-import { MapPin, BookOpen, Calendar, Mail, Phone, Construction } from 'lucide-react';
+import { MapPin, BookOpen, Calendar, Mail, Phone, Github } from 'lucide-react';
 
 const STATS = [
   { value: '12+', label: 'Projects Built' },
@@ -15,9 +15,9 @@ const INFO = [
   { icon: MapPin, text: 'Nairobi, Kenya' },
   { icon: BookOpen, text: 'Strathmore University' },
   { icon: Calendar, text: 'Internship, Projects, Work' },
-  { icon: Mail, text: 'enbwibo@gmail.com' },
-  { icon: Phone, text: '+254 714 516 129' },
-  { icon: Construction, text: 'https://github.com/EthanBwibo'}
+  { icon: Mail, text: 'enbwibo@gmail.com', href: 'mailto:enbwibo@gmail.com' },
+  { icon: Phone, text: '+254 714 516 129', href: 'tel:+254714516129' },
+  { icon: Github, text: 'github.com/EthanBwibo', href: 'https://github.com/EthanBwibo', external: true },
 ];
 
 const fadeUp = {
@@ -135,10 +135,20 @@ export default function About() {
               viewport={{ once: true }}
               className="grid grid-cols-1 sm:grid-cols-2 gap-2"
             >
-              {INFO.map(({ icon: Icon, text }) => (
+              {INFO.map(({ icon: Icon, text, href, external }) => (
                 <div key={text} className="flex items-center gap-3 text-sm text-gray-400">
                   <Icon size={14} className="text-gold flex-shrink-0" />
-                  <span>{text}</span>
+                  {href ? (
+                    <a
+                      href={href}
+                      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className="hover:text-gold transition-colors"
+                    >
+                      {text}
+                    </a>
+                  ) : (
+                    <span>{text}</span>
+                  )}
                 </div>
               ))}
             </motion.div>
