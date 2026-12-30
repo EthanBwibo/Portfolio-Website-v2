@@ -69,7 +69,7 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="font-syne font-extrabold text-4xl sm:text-5xl text-white mb-4"
         >
-          Let's
+          Let&apos;s
           <span className="text-gold-gradient"> Connect</span>
         </motion.h2>
         <motion.p
@@ -78,7 +78,7 @@ export default function Contact() {
           viewport={{ once: true }}
           className="text-gray-400 mb-12 max-w-xl"
         >
-          Have a project or opportunity in mind? Let's talk.
+          Have a project or opportunity in mind? Let&apos;s talk.
         </motion.p>
 
         <div className="grid lg:grid-cols-5 gap-8 items-start">
@@ -167,7 +167,7 @@ export default function Contact() {
                     </motion.div>
                     <p className="font-syne font-bold text-white text-xl">Message Sent!</p>
                     <p className="text-gray-400 text-sm text-center max-w-xs">
-                      I'll get back to you soon.
+                      I&apos;ll get back to you soon.
                       {autoReply && ' Check your inbox for a confirmation email.'}
                     </p>
                   </motion.div>

@@ -230,7 +230,7 @@ export default function Experience() {
           transition={{ duration: 0.6 }}
           className="font-syne font-extrabold text-4xl sm:text-5xl text-white mb-4"
         >
-          Where I've
+          Where I&apos;ve
           <span className="text-gold-gradient"> Worked</span>
         </motion.h2>
         <motion.p

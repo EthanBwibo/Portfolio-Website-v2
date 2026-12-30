@@ -234,7 +234,7 @@ export default function Projects() {
           transition={{ duration: 0.6 }}
           className="font-syne font-extrabold text-4xl sm:text-5xl text-white mb-4"
         >
-          Things I've
+          Things I&apos;ve
           <span className="text-gold-gradient"> Built</span>
         </motion.h2>
         <motion.p
