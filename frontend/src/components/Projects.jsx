@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Github, Tag } from 'lucide-react';
 import { PROJECTS } from '@/data/projects';
 import Image from 'next/image';

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
-import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
+import { m as motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
 import { Download, ArrowDown } from 'lucide-react';
 
 const ROLES = ['Software Engineer', 'Prompt Engineer', 'Tech Enthusiast', 'Problem Solver', 'Lifelong Learner'];
@@ -160,12 +160,9 @@ export default function Hero() {
           style={{ animationDelay: '1.8s' }}
         >
           <span className="text-[10px] tracking-[0.2em] uppercase font-inter">Scroll</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
-          >
+          <div className="scroll-nudge">
             <ArrowDown size={14} className="text-gold/60" />
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
