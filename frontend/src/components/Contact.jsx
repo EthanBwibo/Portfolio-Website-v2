@@ -14,6 +14,7 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const [error, setError] = useState('');
+  const [autoReply, setAutoReply] = useState(false);
 
   const handleChange = (e) =>
     setForm((f) => ({ ...f, [e.target.id]: e.target.value }));
@@ -39,6 +40,7 @@ export default function Contact() {
 
       if (!res.ok) throw new Error(data.error || 'Something went wrong');
 
+      setAutoReply(Boolean(data.autoReply));
       setStatus('success');
       setForm({ name: '', email: '', subject: '', message: '' });
 
@@ -165,7 +167,8 @@ export default function Contact() {
                     </motion.div>
                     <p className="font-syne font-bold text-white text-xl">Message Sent!</p>
                     <p className="text-gray-400 text-sm text-center max-w-xs">
-                      I'll get back to you soon. Check your inbox for a confirmation email.
+                      I'll get back to you soon.
+                      {autoReply && ' Check your inbox for a confirmation email.'}
                     </p>
                   </motion.div>
                 )}
