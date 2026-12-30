@@ -23,7 +23,7 @@ function TennisBall() {
           <path d="M 10,0 C 20,40 80,40 80,0" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" transform="rotate(-45 50 50)" />
           <path d="M 10,100 C 20,60 80,60 80,100" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" transform="rotate(-45 50 50)" />
         </svg>
-        <div className="absolute inset-0 opacity-25 pointer-events-none" style={{ backgroundImage: `url('https://www.transparenttextures.com/patterns/felt.png')`, backgroundSize: '150px' }} />
+        <div className="absolute inset-0 opacity-25 pointer-events-none" style={{ backgroundImage: `url('/media/felt.png')`, backgroundSize: '150px' }} />
       </motion.div>
       <motion.div animate={{ scaleX: [0.5, 1, 0.5], opacity: [0.2, 0.4, 0.2] }} transition={{ duration: 1.1, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }} className="w-14 h-2 bg-black/60 rounded-full blur-md" />
     </div>
@@ -73,7 +73,7 @@ function VinylTrack({ track, index, total }) {
             style={{ zIndex: 30 }}
           >
             {track.albumArt ? (
-              <img src={track.albumArt} alt={track.title} className="w-full h-full object-cover" />
+              <img src={track.albumArt} alt={track.title} width={96} height={96} loading="lazy" decoding="async" className="w-full h-full object-cover" />
             ) : (
               <div className="w-full h-full flex items-center justify-center bg-white/5">
                 <Disc size={24} className="text-gray-600" />
@@ -143,8 +143,11 @@ function SpotifyWidget() {
           </span>
         </div>
         <img 
-          src="https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg" 
+          src="/media/logos/spotify.svg" 
           alt="Spotify" 
+          width={53}
+          height={16}
+          loading="lazy"
           className="h-4 opacity-40 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
         />
       </div>
@@ -162,6 +165,10 @@ function SpotifyWidget() {
                 <img 
                   src={active.albumArt} 
                   alt={active.album || 'Track Art'} 
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  decoding="async"
                   className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shadow-[0_8px_20px_rgba(0,0,0,0.6)] border border-white/10" 
                 />
                 <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#1DB954] rounded-full flex items-center justify-center border-2 border-[#121212]">
@@ -295,8 +302,11 @@ function StravaCard() {
             <span className="text-[11px] text-gray-400 uppercase tracking-[0.2em] font-syne font-bold">Field Activity</span>
           </div>
           <img
-            src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Strava_Logo.svg"
+            src="/media/logos/strava.svg"
             alt="Strava"
+            width={57}
+            height={12}
+            loading="lazy"
             className="h-3 opacity-40 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
           />
         </div>

@@ -20,13 +20,13 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <p className="font-syne font-extrabold text-2xl text-gold-gradient mb-2">Ethan Bwibo</p>
-            <p className="text-gray-500 text-sm">Software Engineer</p>
-            <p className="text-gray-600 text-xs mt-1">Nairobi, Kenya</p>
+            <p className="text-gray-400 text-sm">Software Engineer</p>
+            <p className="text-gray-400 text-xs mt-1">Nairobi, Kenya</p>
           </div>
 
           {/* Nav */}
           <div>
-            <p className="text-xs text-gray-500 uppercase tracking-widest mb-3 font-inter">Explore</p>
+            <p className="text-xs text-gray-400 uppercase tracking-widest mb-3 font-inter">Explore</p>
             <div className="space-y-2">
               {LINKS.map((l) => (
                 <a
@@ -42,7 +42,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="text-xs text-gray-500 uppercase tracking-widest mb-3 font-inter">Contact</p>
+            <p className="text-xs text-gray-400 uppercase tracking-widest mb-3 font-inter">Contact</p>
             <div className="space-y-2">
               <a
                 href="mailto:enbwibo@gmail.com"
@@ -74,8 +74,8 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p className="text-gray-600 text-xs">© {new Date().getFullYear()} Ethan Bwibo. All rights reserved.</p>
-          <p className="text-gray-700 text-xs">Built with Next.js · Tailwind · Framer Motion</p>
+          <p className="text-gray-400 text-xs">© {new Date().getFullYear()} Ethan Bwibo. All rights reserved.</p>
+          <p className="text-gray-500 text-xs">Built with Next.js · Tailwind · Framer Motion</p>
         </div>
       </div>
     </footer>

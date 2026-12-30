@@ -6,13 +6,10 @@ const nextConfig = {
     config.resolve.alias['@'] = path.join(__dirname, 'src');
     return config;
   },
+  // Only local images go through next/image, so no remote hosts are allowed
+  // (Spotify album art uses a plain <img>). Keeps the optimizer's attack surface small.
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'huggingface.co' },
-      { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'https', hostname: 'i.scdn.co' },
-      { protocol: 'https', hostname: 'mosaic.scdn.co' },
-    ],
+    remotePatterns: [],
   },
 };
 

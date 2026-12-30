@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { MapPin, BookOpen, Calendar, Mail, Phone, Construction } from 'lucide-react';
 
 const STATS = [
@@ -57,10 +58,12 @@ export default function About() {
             className="relative"
           >
             <div className="relative rounded-2xl overflow-hidden gold-border gold-glow">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/media/Bwibo.jpeg"
                 alt="Ethan Bwibo"
+                width={1512}
+                height={1326}
+                sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, 100vw"
                 className="w-full h-[520px] object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />

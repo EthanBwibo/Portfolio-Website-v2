@@ -20,6 +20,11 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // Honeypot: bots fill the hidden "website" field, people never see it.
+    if (e.currentTarget.elements.website?.value) {
+      setStatus('success');
+      return;
+    }
     setStatus('sending');
     setError('');
 
@@ -168,7 +173,10 @@ export default function Contact() {
 
               <form onSubmit={handleSubmit} data-testid="contact-form" className="space-y-5">
                 {/* Honeypot */}
-                <input type="text" name="website" className="sr-only" tabIndex={-1} autoComplete="off" />
+                <div aria-hidden="true" className="sr-only">
+                  <label htmlFor="website">Leave this field empty</label>
+                  <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
+                </div>
 
                 {FIELDS.map(({ id, label, type, placeholder }) => (
                   <div key={id}>

@@ -23,7 +23,6 @@ export const metadata = {
   description:
     'Personal portfolio of Ethan Bwibo - Software Engineer and Strathmore Tennis Captain. Informatics & Computer Science student at Strathmore University, Nairobi, graduating July 2027.',
   keywords: ['Ethan Bwibo','Software Engineer', 'Nairobi', 'Strathmore University'],
-  images: ['/media/favicon-32x32.png'],
   icons: {
     icon: [
       {
@@ -42,7 +41,7 @@ export const metadata = {
     apple: [
         {
             rel: 'apple-touch-icon',
-            url: '/media/icons/apple-icon.png',
+            url: '/media/icons/apple-touch-icon.png',
         }
     ],
       shortcut: [

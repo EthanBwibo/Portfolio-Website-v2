@@ -45,6 +45,7 @@ export default function HireMeBadge() {
             onClick={() => { setVisible(false); setDismissed(true); }}
             whileHover={{ scale: 1.1 }}
             data-testid="hire-me-dismiss"
+            aria-label="Dismiss hire me badge"
             className="w-8 h-8 rounded-full glass gold-border flex items-center justify-center text-gray-400 hover:text-white transition-colors"
           >
             <X size={13} />
