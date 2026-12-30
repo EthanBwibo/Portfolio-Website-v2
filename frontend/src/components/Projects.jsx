@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Github, Tag } from 'lucide-react';
 import { PROJECTS } from '@/data/projects';
@@ -22,12 +22,21 @@ function ProjectCard({ project, onClick }) {
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       onClick={() => onClick(project)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick(project);
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-haspopup="dialog"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
       whileHover={{ y: -4 }}
-      className="relative rounded-2xl overflow-hidden border border-gold/10 cursor-pointer group"
+      className="relative rounded-2xl overflow-hidden border border-gold/10 cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
       style={{
         background: spotlight.visible
           ? `radial-gradient(circle 280px at ${spotlight.x}px ${spotlight.y}px, rgba(255,215,0,0.08), transparent 70%), #111111`
@@ -43,15 +52,15 @@ function ProjectCard({ project, onClick }) {
             alt={project.title}
             width={600}
             height={300}
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            unoptimized
           />
         ) : (
           <div className={`w-full h-full bg-gradient-to-br ${project.gradient || 'from-gray-800 to-gray-900'} flex items-center justify-center`}>
             <span className="font-syne font-bold text-2xl text-white/20">{project.title.charAt(0)}</span>
           </div>
         )}
-        <div className="absolute top-3 right-3 text-xs glass border-8 gold-border px-2 py-1 rounded-full text-gold font-inter">
+        <div className="absolute top-3 right-3 text-xs glass gold-border px-2 py-1 rounded-full text-gold font-inter">
           {project.year}
         </div>
       </div>
@@ -82,6 +91,13 @@ function ProjectCard({ project, onClick }) {
 }
 
 function ProjectDrawer({ project, onClose }) {
+  useEffect(() => {
+    if (!project) return undefined;
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [project, onClose]);
+
   return (
     <AnimatePresence>
       {project && (
@@ -95,6 +111,9 @@ function ProjectDrawer({ project, onClose }) {
           />
           <motion.div
             data-testid="project-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label={project.title}
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -110,6 +129,7 @@ function ProjectDrawer({ project, onClose }) {
               <button
                 data-testid="drawer-close-btn"
                 onClick={onClose}
+                aria-label="Close project details"
                 className="p-2 rounded-full hover:bg-white/5 text-gray-400 hover:text-white transition-colors"
               >
                 <X size={20} />
@@ -126,8 +146,8 @@ function ProjectDrawer({ project, onClose }) {
                     alt={project.title}
                     width={800}
                     height={400}
+                    sizes="(min-width: 512px) 464px, 100vw"
                     className="w-full h-full object-cover"
-                    unoptimized
                   />
                 </div>
               ) : (

@@ -58,7 +58,7 @@ function RoleCycler() {
 
   return (
     <div className="h-10 overflow-hidden flex justify-center">
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={ROLES[index]}
           initial={{ y: 28, opacity: 0 }}
@@ -98,56 +98,44 @@ export default function Hero() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 pt-16">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 pt-16">
         {/* Availability badge */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass gold-border text-xs text-gray-300 mb-10 font-inter"
+        {/* Hero entry animations use CSS (see globals.css) so the text paints before JS hydrates */}
+        <div
+          className="hero-pop inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass gold-border text-xs text-gray-300 mb-10 font-inter"
+          style={{ animationDelay: '0.2s' }}
         >
           <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
           Open to full-time roles, graduate programmes and projects
-        </motion.div>
+        </div>
 
         {/* Name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="font-syne font-extrabold text-5xl sm:text-7xl lg:text-8xl text-white leading-none tracking-tight mb-4"
+        <h1
+          className="hero-rise font-syne font-extrabold text-5xl sm:text-7xl lg:text-8xl text-white leading-none tracking-tight mb-4"
+          style={{ '--rise': '30px', animationDuration: '0.8s', animationDelay: '0.3s' }}
         >
           Ethan{' '}
           <span className="text-gold-gradient">Bwibo</span>
-        </motion.h1>
+        </h1>
 
         {/* Role Cycler */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.55 }}
-          className="mb-6"
-        >
+        <div className="hero-fade mb-6" style={{ animationDelay: '0.55s' }}>
           <RoleCycler />
-        </motion.div>
+        </div>
 
         {/* Bio */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.65 }}
-          className="text-gray-400 text-base sm:text-lg max-w-xl mx-auto mb-12 leading-relaxed font-inter"
+        <p
+          className="hero-rise text-gray-400 text-base sm:text-lg max-w-xl mx-auto mb-12 leading-relaxed font-inter"
+          style={{ animationDuration: '0.7s', animationDelay: '0.65s' }}
         >
           I build AI-powered, full-stack and mobile software that solves real problems. 
           BSc Informatics & Computer Science, Strathmore University, awaiting graduation.
-        </motion.p>
+        </p>
 
         {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+        <div
+          className="hero-rise flex flex-col sm:flex-row gap-4 justify-center items-center"
+          style={{ animationDuration: '0.7s', animationDelay: '0.8s' }}
         >
           <MagneticButton
             onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
@@ -164,14 +152,12 @@ export default function Hero() {
             <Download size={15} />
             Download CV
           </MagneticButton>
-        </motion.div>
+        </div>
 
         {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.8 }}
-          className="mt-20 flex flex-col items-center gap-2 text-gray-600"
+        <div
+          className="hero-fade mt-20 flex flex-col items-center gap-2 text-gray-500"
+          style={{ animationDelay: '1.8s' }}
         >
           <span className="text-[10px] tracking-[0.2em] uppercase font-inter">Scroll</span>
           <motion.div
@@ -180,7 +166,7 @@ export default function Hero() {
           >
             <ArrowDown size={14} className="text-gold/60" />
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

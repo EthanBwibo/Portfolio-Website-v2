@@ -19,7 +19,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', fn);
+    window.addEventListener('scroll', fn, { passive: true });
     return () => window.removeEventListener('scroll', fn);
   }, []);
 
@@ -69,6 +69,8 @@ export default function Navbar() {
           <button
             className="md:hidden text-gray-300 hover:text-white"
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
             data-testid="mobile-menu-toggle"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -96,12 +98,12 @@ export default function Navbar() {
                 </a>
               ))}
               <a
-                href="/media/Ethan_Bwibo_Resume_2026.pdf"
+                href="/media/Ethan_Bwibo_CV_Master.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block mt-2 px-4 py-2.5 text-center text-sm font-bold gold-gradient text-black rounded-lg"
               >
-                Download Résumé
+                Download CV
               </a>
             </div>
           </motion.div>

@@ -103,3 +103,25 @@ body {
 .spotify-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #1ed760;
 }
+
+/* Hero entry animations (CSS, not JS) so the hero text paints before hydration.
+   Mirrors the original framer-motion values: fade + rise, ease [0.22, 1, 0.36, 1]. */
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(var(--rise, 20px)); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes heroFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes heroPop {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-rise { animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-fade { animation: heroFade 0.4s ease-out both; }
+.hero-pop  { animation: heroPop 0.5s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .hero-fade, .hero-pop, .animate-continuous-marquee { animation: none; }
+}

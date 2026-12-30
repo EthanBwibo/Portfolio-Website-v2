@@ -12,6 +12,18 @@ const styles = {
   quote: 'background:#fffbea;border-left:4px solid #FFD700;padding:16px;border-radius:0 8px 8px 0;margin:16px 0;',
 };
 
+// Escape user input before it goes into the email HTML.
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function buildHtml({ heading, body, subtext }) {
   return `
     <div style="${styles.container}">
@@ -36,48 +48,66 @@ function buildHtml({ heading, body, subtext }) {
 
 export async function POST(request) {
   try {
-    const { name, email, subject, message } = await request.json();
+    const body = await request.json();
+    const name = String(body.name || '').trim().slice(0, 100);
+    const email = String(body.email || '').trim().slice(0, 200);
+    const subject = String(body.subject || '').trim().slice(0, 150);
+    const message = String(body.message || '').trim().slice(0, 5000);
 
     if (!name || !email || !subject || !message) {
       return NextResponse.json({ error: 'All fields are required' }, { status: 400 });
     }
+    if (!EMAIL_RE.test(email)) {
+      return NextResponse.json({ error: 'Please enter a valid email address' }, { status: 400 });
+    }
+
+    const safe = {
+      name: escapeHtml(name),
+      email: escapeHtml(email),
+      subject: escapeHtml(subject),
+      message: escapeHtml(message).replace(/\n/g, '<br>'),
+    };
 
     const notificationHtml = buildHtml({
       heading: 'New Portfolio Message',
       body: `
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> <a href="mailto:${email}" style="color:#B8860B;">${email}</a></p>
-        <p><strong>Subject:</strong> ${subject}</p>
-        <div style="${styles.quote}">${message.replace(/\n/g, '<br>')}</div>
+        <p><strong>Name:</strong> ${safe.name}</p>
+        <p><strong>Email:</strong> <a href="mailto:${safe.email}" style="color:#B8860B;">${safe.email}</a></p>
+        <p><strong>Subject:</strong> ${safe.subject}</p>
+        <div style="${styles.quote}">${safe.message}</div>
       `,
       subtext: 'This message was sent from your portfolio contact form.',
     });
 
     const autoReplyHtml = buildHtml({
-      heading: `Hi ${name}, thanks for reaching out!`,
+      heading: `Hi ${safe.name}, thanks for reaching out!`,
       body: `
         <p>I've received your message and will get back to you as soon as possible.</p>
-        <p><strong>Subject:</strong> ${subject}</p>
-        <div style="${styles.quote}">${message.replace(/\n/g, '<br>')}</div>
+        <p><strong>Subject:</strong> ${safe.subject}</p>
+        <div style="${styles.quote}">${safe.message}</div>
         <p>Best regards,<br><strong>Ethan Bwibo</strong></p>
       `,
       subtext: null,
     });
 
-    await resend.emails.send({
+    // Resend returns { error } rather than throwing, so check it explicitly.
+    const { error: notifyError } = await resend.emails.send({
       from: 'Portfolio Contact <onboarding@resend.dev>',
       to: ['enbwibo@gmail.com'],
       replyTo: email,
       subject: `[Portfolio] ${subject}`,
       html: notificationHtml,
     });
+    if (notifyError) throw new Error(notifyError.message || 'Resend notification failed');
 
-    await resend.emails.send({
+    // The auto-reply is best effort: the message already reached Ethan.
+    const { error: replyError } = await resend.emails.send({
       from: 'Ethan Bwibo <onboarding@resend.dev>',
       to: [email],
       subject: `Thanks for reaching out, ${name}!`,
       html: autoReplyHtml,
     });
+    if (replyError) console.error('Contact auto-reply failed:', replyError);
 
     return NextResponse.json({ success: true, message: 'Email sent successfully' });
   } catch (error) {

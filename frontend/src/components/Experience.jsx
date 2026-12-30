@@ -1,7 +1,7 @@
 'use client';
 import { EXPERIENCES } from '@/data/experience';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Tag, MapPin, Calendar } from 'lucide-react';
 
@@ -20,12 +20,21 @@ function ExperienceCard({ experience, onClick }) {
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       onClick={() => onClick(experience)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick(experience);
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-haspopup="dialog"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
       whileHover={{ y: -4 }}
-      className="relative rounded-2xl overflow-hidden border border-gold/10 cursor-pointer group"
+      className="relative rounded-2xl overflow-hidden border border-gold/10 cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
       style={{
         background: spotlight.visible
           ? `radial-gradient(circle 280px at ${spotlight.x}px ${spotlight.y}px, rgba(255,215,0,0.08), transparent 70%), #111111`
@@ -38,7 +47,7 @@ function ExperienceCard({ experience, onClick }) {
         <span className="font-syne font-bold text-5xl text-white/10 select-none">
           {experience.company.charAt(0)}
         </span>
-        <div className="absolute top-3 right-3 text-xs glass border-8 gold-border px-2 py-1 rounded-full text-gold font-inter">
+        <div className="absolute top-3 right-3 text-xs glass gold-border px-2 py-1 rounded-full text-gold font-inter">
           {experience.type}
         </div>
       </div>
@@ -76,6 +85,13 @@ function ExperienceCard({ experience, onClick }) {
 }
 
 function ExperienceDrawer({ experience, onClose }) {
+  useEffect(() => {
+    if (!experience) return undefined;
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [experience, onClose]);
+
   return (
     <AnimatePresence>
       {experience && (
@@ -88,6 +104,9 @@ function ExperienceDrawer({ experience, onClose }) {
             className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40"
           />
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${experience.role} at ${experience.company}`}
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -102,6 +121,7 @@ function ExperienceDrawer({ experience, onClose }) {
               </div>
               <button
                 onClick={onClose}
+                aria-label="Close experience details"
                 className="p-2 rounded-full hover:bg-white/5 text-gray-400 hover:text-white transition-colors"
               >
                 <X size={20} />
