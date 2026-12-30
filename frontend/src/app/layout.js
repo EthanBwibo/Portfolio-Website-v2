@@ -18,10 +18,29 @@ const inter = localFont({
   display: 'swap',
 });
 
+const SITE_URL = 'https://ethan-bwibo.vercel.app';
+const TITLE = 'Ethan Bwibo | Software Engineer';
+const DESCRIPTION =
+  'Personal portfolio of Ethan Bwibo - Software Engineer and Strathmore Tennis Captain. Informatics & Computer Science student at Strathmore University, Nairobi, graduating July 2027.';
+
 export const metadata = {
-  title: 'Ethan Bwibo | Software Engineer',
-  description:
-    'Personal portfolio of Ethan Bwibo - Software Engineer and Strathmore Tennis Captain. Informatics & Computer Science student at Strathmore University, Nairobi, graduating July 2027.',
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: SITE_URL,
+    siteName: 'Ethan Bwibo',
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: 'en_KE',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+  },
   keywords: ['Ethan Bwibo','Software Engineer', 'Nairobi', 'Strathmore University'],
   icons: {
     icon: [
