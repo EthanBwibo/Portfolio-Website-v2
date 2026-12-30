@@ -21,7 +21,7 @@ function TennisBall() {
           <path d="M 10,0 C 20,40 80,40 80,0" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" transform="rotate(-45 50 50)" />
           <path d="M 10,100 C 20,60 80,60 80,100" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" transform="rotate(-45 50 50)" />
         </svg>
-        <div className="absolute inset-0 opacity-25 pointer-events-none" style={{ backgroundImage: `url('/media/felt.png')`, backgroundSize: '150px' }} />
+        <div className="absolute inset-0 opacity-25 pointer-events-none" style={{ backgroundImage: `url('/media/felt.webp')`, backgroundSize: '150px' }} />
       </div>
       <div className="ball-shadow w-14 h-2 bg-black/60 rounded-full blur-md" />
     </div>

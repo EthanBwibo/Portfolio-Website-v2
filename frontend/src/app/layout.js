@@ -35,11 +35,20 @@ export const metadata = {
     title: TITLE,
     description: DESCRIPTION,
     locale: 'en_KE',
+    images: [
+      {
+        url: '/media/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Ethan Bwibo, Software Engineer in Nairobi',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
+    images: ['/media/og-image.jpg'],
   },
   keywords: ['Ethan Bwibo','Software Engineer', 'Nairobi', 'Strathmore University'],
   icons: {
