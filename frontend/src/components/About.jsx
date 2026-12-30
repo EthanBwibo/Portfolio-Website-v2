@@ -92,13 +92,13 @@ export default function About() {
               className="space-y-4 text-gray-300 leading-relaxed"
             >
               <p className="text-lg">
-                I'm a passionate Informatics & Computer Science student at{' '}
+                I&apos;m a passionate Informatics & Computer Science student at{' '}
                 <span className="text-gold font-medium">Strathmore University</span>, Nairobi, with graduation expected in July 2027.
                 My work spans software development, AI systems, data analytics, and user-centered design.
               </p>
               <p>
                 Recently completed a Certificate in Data Analytics & Visualization from{' '}
-                <span className="text-white font-medium">iLab Africa</span>. I've built <span className="text-gold font-medium">12+ projects </span>
+                <span className="text-white font-medium">iLab Africa</span>. I&apos;ve built <span className="text-gold font-medium">12+ projects </span>
                 ranging from Android apps to Python dashboards, always focusing on real-world impact and enjoying what I do.
               </p>
               <p>
