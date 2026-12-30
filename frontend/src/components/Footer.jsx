@@ -74,7 +74,7 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-2">
           <p className="text-gray-400 text-xs">© {new Date().getFullYear()} Ethan Bwibo. All rights reserved.</p>
-          <p className="text-gray-500 text-xs">Built with Next.js · Tailwind · Framer Motion</p>
+          <p className="text-gray-400 text-xs">Built with Next.js · Tailwind · Framer Motion</p>
         </div>
       </div>
     </footer>
