@@ -6,3 +6,5 @@ build
 out
 .next
 .env
+__pycache__/
+*.pyc
