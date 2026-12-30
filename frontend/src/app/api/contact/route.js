@@ -1,7 +1,36 @@
 import { Resend } from 'resend';
+import nodemailer from 'nodemailer';
 import { NextResponse } from 'next/server';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+export const runtime = 'nodejs';
+
+const OWNER_EMAIL = process.env.GMAIL_USER || 'enbwibo@gmail.com';
+const GMAIL_APP_PASSWORD = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
+
+// Gmail SMTP (free, ~500 emails/day) sends from Ethan's real address, so visitors can
+// receive the confirmation. Resend's test sender can only email the account owner,
+// so it is kept only as a fallback for the notification.
+const gmail = GMAIL_APP_PASSWORD
+  ? nodemailer.createTransport({
+      service: 'gmail',
+      auth: { user: OWNER_EMAIL, pass: GMAIL_APP_PASSWORD },
+    })
+  : null;
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+
+// Best-effort rate limit (per serverless instance) so the form can't be used to spam.
+const RATE_LIMIT = 3;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const hits = new Map();
+function isRateLimited(ip) {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  return recent.length > RATE_LIMIT;
+}
+
+const oneLine = (value) => value.replace(/[\r\n]+/g, ' ');
 
 const styles = {
   container: 'font-family:Arial,sans-serif;background:#f5f5f5;padding:30px;',
@@ -49,9 +78,23 @@ function buildHtml({ heading, body, subtext }) {
 export async function POST(request) {
   try {
     const body = await request.json();
-    const name = String(body.name || '').trim().slice(0, 100);
+
+    // Honeypot: real visitors never fill the hidden "website" field.
+    if (body.website) {
+      return NextResponse.json({ success: true, autoReply: false });
+    }
+
+    const ip = (request.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim();
+    if (isRateLimited(ip)) {
+      return NextResponse.json(
+        { error: 'Too many messages. Please try again in a few minutes.' },
+        { status: 429 }
+      );
+    }
+
+    const name = oneLine(String(body.name || '').trim()).slice(0, 50);
     const email = String(body.email || '').trim().slice(0, 200);
-    const subject = String(body.subject || '').trim().slice(0, 150);
+    const subject = oneLine(String(body.subject || '').trim()).slice(0, 150);
     const message = String(body.message || '').trim().slice(0, 5000);
 
     if (!name || !email || !subject || !message) {
@@ -79,37 +122,57 @@ export async function POST(request) {
       subtext: 'This message was sent from your portfolio contact form.',
     });
 
+    // The confirmation deliberately does not echo the visitor's message, so the form
+    // can't be used to send arbitrary text from Ethan's address.
     const autoReplyHtml = buildHtml({
       heading: `Hi ${safe.name}, thanks for reaching out!`,
       body: `
-        <p>I've received your message and will get back to you as soon as possible.</p>
-        <p><strong>Subject:</strong> ${safe.subject}</p>
-        <div style="${styles.quote}">${safe.message}</div>
+        <p>I've received your message through my portfolio and will get back to you as soon as possible.</p>
         <p>Best regards,<br><strong>Ethan Bwibo</strong></p>
       `,
-      subtext: null,
+      subtext: 'You are receiving this because this address was entered in the contact form on ethan-bwibo.vercel.app.',
     });
+
+    if (gmail) {
+      await gmail.sendMail({
+        from: `"Portfolio Contact" <${OWNER_EMAIL}>`,
+        to: OWNER_EMAIL,
+        replyTo: `"${name.replace(/"/g, '')}" <${email}>`,
+        subject: `[Portfolio] ${subject}`,
+        html: notificationHtml,
+      });
+
+      // Best effort: the message already reached Ethan.
+      let autoReply = true;
+      try {
+        await gmail.sendMail({
+          from: `"Ethan Bwibo" <${OWNER_EMAIL}>`,
+          to: email,
+          subject: 'Thanks for reaching out!',
+          html: autoReplyHtml,
+        });
+      } catch (err) {
+        autoReply = false;
+        console.error('Contact auto-reply failed:', err);
+      }
+
+      return NextResponse.json({ success: true, autoReply });
+    }
+
+    if (!resend) throw new Error('No email provider configured');
 
     // Resend returns { error } rather than throwing, so check it explicitly.
     const { error: notifyError } = await resend.emails.send({
       from: 'Portfolio Contact <onboarding@resend.dev>',
-      to: ['enbwibo@gmail.com'],
+      to: [OWNER_EMAIL],
       replyTo: email,
       subject: `[Portfolio] ${subject}`,
       html: notificationHtml,
     });
     if (notifyError) throw new Error(notifyError.message || 'Resend notification failed');
 
-    // The auto-reply is best effort: the message already reached Ethan.
-    const { error: replyError } = await resend.emails.send({
-      from: 'Ethan Bwibo <onboarding@resend.dev>',
-      to: [email],
-      subject: `Thanks for reaching out, ${name}!`,
-      html: autoReplyHtml,
-    });
-    if (replyError) console.error('Contact auto-reply failed:', replyError);
-
-    return NextResponse.json({ success: true, message: 'Email sent successfully' });
+    // Resend's test sender can't email visitors, so no confirmation on this path.
+    return NextResponse.json({ success: true, autoReply: false });
   } catch (error) {
     console.error('Contact form error:', error);
     return NextResponse.json({ error: 'Failed to send message. Please try again.' }, { status: 500 });
