@@ -21,7 +21,7 @@ export const PROJECTS = [
       short: 'An interactive blueprint tribute to the Subaru Impreza WRX STI, ending in a Safari Rally game.',
       description:
         'A scroll-driven 3D blueprint tribute to the 2004 Subaru Impreza WRX STI. Open up the car, turn the flat-four engine and rev it to hear the boxer rumble, generated live in the browser. On the last sheet the car drives off into a Safari Rally time trial across Naivasha, Hell\'s Gate and Roysambu, with pace notes, ghost replays and a shared leaderboard. Fully prompt-engineered with Claude Code: every line of the project was written by directing Claude Code through prompts.',
-      tags: ['TypeScript', 'Three.js', 'Web Audio', 'Vite', 'Supabase', 'Vitest', 'Claude Code', 'Prompt Engineering'],
+      tags: ['Claude Code', 'Prompt Engineering', 'TypeScript', 'Three.js', 'Web Audio', 'Vite', 'Supabase', 'Vitest'],
       image: '/media/Blobeye.png',
       gradient: 'from-blue-900/40 to-amber-900/30',
       github: 'https://github.com/EthanBwibo/blobeye',
